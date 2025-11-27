@@ -1,0 +1,25 @@
+{
+  "configurations" : [
+    {
+      "id" : "52A9283D-DEEA-494A-8B32-37082823E89D",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "performanceAntipatternCheckerEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "RankGenerationTests",
+        "name" : "RankGenerationTests"
+      }
+    }
+  ],
+  "version" : 1
+}

@@ -1,0 +1,134 @@
+import AppModels
+import Dependencies
+import Foundation
+import ModelActions
+import Sharing
+import SQLiteData
+import SwiftUI
+import Utilities
+
+
+@MainActor
+@Observable
+public final class DashboardModel {
+  
+  @ObservationIgnored
+  @Dependency(\.modelActions)
+  private var modelActions
+  
+  @ObservationIgnored
+  @Dependency(\.continuousClock)
+  private var clock
+    
+  @ObservationIgnored
+  @FetchAll(
+    TodoList
+      .group(by: \.id)
+      .order(by: \.name)
+      .leftJoin(Todo.all) { l, t in
+        t.listID.eq(l.id)
+        .and(t.isInProgress)
+      }
+      .select { l, t in
+        TodoListWithCount.Columns(
+          list: l,
+          count: t.count()
+        )
+      }
+  )
+  var lists
+  
+  @ObservationIgnored
+  @FetchOne(
+    Todo.select { t in
+      Stats.Columns(
+        completedCount: t.count(filter: t.isCompleted),
+        deletedCount: t.count(filter: t.isDeleted),
+        scheduledCount: t.count(filter: t.isScheduled),
+        inProgressCount: t.count(filter: t.isInProgress)
+      )
+    },
+    animation: .default
+  )
+  var stats
+  
+  @ObservationIgnored
+  @Shared(.hiddenLists)
+  private(set) var hiddenLists
+  
+  @ObservationIgnored
+  @Shared(.navPath)
+  private(set) var navPath
+    
+  var isCreatingTodo: Bool
+  var isCreatingList: Bool
+  var editingListID: TodoList.ID?
+  var editMode: EditMode
+  
+  private(set) var isEditing: Bool {
+    get { editMode.isEditing }
+    set { editMode = newValue ? .active : .inactive }
+  }
+  
+  public init(
+    isCreatingTodo: Bool = false,
+    isCreatingList: Bool = false,
+    editingListID: TodoList.ID? = nil,
+    isEditing: Bool = false,
+  ) {
+    self.isCreatingTodo = isCreatingTodo
+    self.isCreatingList = isCreatingList
+    self.editingListID = editingListID
+    self.editMode = isEditing ? .active : .inactive
+  }
+    
+  @Selection
+  struct Stats {
+    var completedCount: Int
+    var deletedCount: Int
+    var scheduledCount: Int
+    var inProgressCount: Int
+  }
+}
+
+
+public extension DashboardModel {
+  
+  func listRowTapped(listID: TodoList.ID) {
+    if isEditing {
+      editingListID = listID
+    } else {
+      $navPath.withLock { navPath in
+        navPath.append(.listDetail(listID))
+      }
+    }
+  }
+  
+  func listCellTapped(list: ComputedList) {
+    $navPath.withLock { navPath in
+      navPath.append(.computedListDetail(list))
+    }
+  }
+  
+  func listVisibilityChanged(list: ComputedList, to isVisible: Bool) {
+    $hiddenLists.withLock { hiddenLists in
+      if isVisible {
+        hiddenLists.remove(list)
+      } else {
+        hiddenLists.insert(list)
+      }
+    }
+  }
+  
+  func newTodoButtonTapped() {
+    isCreatingTodo.toggle()
+  }
+  
+  func newListButtonTapped() {
+    isCreatingList.toggle()
+  }
+  
+  func editButtonTapped() {
+    isEditing.toggle()
+  }
+}

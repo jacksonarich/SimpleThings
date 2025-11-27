@@ -1,0 +1,93 @@
+{
+  "configurations" : [
+    {
+      "id" : "3F839ED3-363E-49BA-91E2-7E25B7DAEA12",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:SimpleThings.xcodeproj",
+      "identifier" : "A62BD5402ED4BFC000BEF118",
+      "name" : "SimpleThings"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "AppFeatureTests",
+        "name" : "AppFeatureTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "DashboardTests",
+        "name" : "DashboardTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "EditListTests",
+        "name" : "EditListTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "EditTodoTests",
+        "name" : "EditTodoTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "InProgressDetailTests",
+        "name" : "InProgressDetailTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "ListDetailTests",
+        "name" : "ListDetailTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "ModelActionsTests",
+        "name" : "ModelActionsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "ModelTransitionsTests",
+        "name" : "ModelTransitionsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "RankGenerationTests",
+        "name" : "RankGenerationTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SimpleThingsPackage",
+        "identifier" : "UtilitiesTests",
+        "name" : "UtilitiesTests"
+      }
+    }
+  ],
+  "version" : 1
+}

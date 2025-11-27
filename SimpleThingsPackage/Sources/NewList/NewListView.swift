@@ -1,0 +1,60 @@
+import AppDatabase
+import SQLiteData
+import SwiftUI
+import Utilities
+
+
+public struct NewListView: View {
+  @State private var model = NewListModel()
+  @Environment(\.dismiss) var dismiss
+  @FocusState private var isFocused: Bool
+  
+  public init() {}
+  
+  public var body: some View {
+    List {
+      Section {
+        ListNameTextField(
+          name: $model.name,
+          color: model.color
+        )
+        .focused($isFocused)
+        .onFirstAppear {
+          isFocused = true
+        }
+      }
+      Section {
+        ListColorPicker(
+          color: $model.color
+        )
+      }
+    }
+    .navigationTitle("New List")
+    .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      ToolbarItem(placement: .topBarLeading) {
+        Button("Cancel") {
+          dismiss()
+        }
+      }
+      ToolbarItem(placement: .topBarTrailing) {
+        Button("Done") {
+          model.createList()
+          dismiss()
+        }
+        .disabled(model.name.trimmed().isEmpty)
+      }
+    }
+  }
+}
+
+
+#Preview {
+  let _ = prepareDependencies {
+    $0.defaultDatabase = try! appDatabase(data: .previewSeed)
+  }
+  NavigationStack {
+    NewListView()
+  }
+  .accentColor(.pink)
+}

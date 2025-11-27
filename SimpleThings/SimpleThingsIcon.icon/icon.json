@@ -1,0 +1,78 @@
+{
+  "fill" : "system-light",
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "automatic-gradient" : "display-p3:1.00000,0.10511,0.43856,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "automatic-gradient" : "display-p3:1.00000,0.38824,0.65098,1.00000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "SimpleThingsIcon-b.svg",
+          "name" : "SimpleThingsIcon-b",
+          "position" : {
+            "scale" : 0.95,
+            "translation-in-points" : [
+              0,
+              266
+            ]
+          }
+        },
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.58462,0.93855,0.00000,1.00000",
+                  "display-p3:0.00443,0.75964,0.12676,1.00000"
+                ]
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.71060,1.00000,0.00156,1.00000",
+                  "display-p3:0.00000,0.88605,0.13794,1.00000"
+                ]
+              }
+            }
+          ],
+          "image-name" : "SimpleThingsIcon-a.svg",
+          "name" : "SimpleThingsIcon-a",
+          "position" : {
+            "scale" : 0.95,
+            "translation-in-points" : [
+              0,
+              -200
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

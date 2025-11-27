@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "F06DD391-F2E0-48EC-AA27-ABC27FB3C77B",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "ListDetailTests",
+        "name" : "ListDetailTests"
+      }
+    }
+  ],
+  "version" : 1
+}

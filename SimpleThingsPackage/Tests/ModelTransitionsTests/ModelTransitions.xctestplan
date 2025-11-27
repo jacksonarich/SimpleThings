@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "87B09E60-7B49-44B7-8698-7EA86CC81139",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "ModelTransitionsTests",
+        "name" : "ModelTransitionsTests"
+      }
+    }
+  ],
+  "version" : 1
+}
